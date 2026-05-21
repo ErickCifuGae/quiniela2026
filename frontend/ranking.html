@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiniela 2026 - Tabla de Posiciones</title>
+    <link rel="icon" type="image/png" href="pelota.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tabla-ranking { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; color: #333; border-radius: 8px; overflow: hidden; }
+        .tabla-ranking th, .tabla-ranking td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        .tabla-ranking th { background-color: #007bff; color: white; }
+        .tabla-ranking tr:hover { background-color: #f1f1f1; }
+    </style>
+</head>
+<body>
+    <div class="contenedor-principal" style="max-width: 800px; margin: 0 auto; padding: 20px;">
+        <header class="header-quiniela" style="text-align: center;">
+            <link rel="icon" type="image/png" href="pelota.png">
+            <link rel="stylesheet" href="style.css">
+            <link rel="icon" href="favicon.ico">
+            <h1>📊 Tabla de Posiciones General de GAE</h1>
+            <p>Puntajes oficiales calculados en tiempo real.</p>
+            <a href="quiniela.html" 
+            style="position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: #007bff;
+                color: white;
+                padding: 10px 15px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: bold;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+                z-index: 1000;
+            ">
+   Ir a Quiniela
+</a>
+        </header>
+
+        <table class="tabla-ranking">
+            <thead>
+                <tr>
+                    <th>Puesto</th>
+                    <th>Participante</th>
+                    <!-- <th>Código de Quiniela</th> -->
+                    <th>Puntos Totales</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-cuerpo">
+                <tr><td colspan="4" style="text-align: center;">Cargando posiciones oficiales...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const respuesta = await fetch('http://192.160.1.28:3000/api/ranking');
+            const ranking = await respuesta.json();
+            const cuerpo = document.getElementById('tabla-cuerpo');
+            cuerpo.innerHTML = '';
+
+            ranking.forEach((fila, indice) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>#${indice + 1}</strong></td>
+                    <td>${fila.nombre}</td>
+                    <td><strong>${fila.puntos_totales} pts</strong></td>
+                    `;
+                    cuerpo.appendChild(tr);
+                    // <td><code>${fila.codigo_quiniela}</code></td>
+            });
+        });
+    </script>
+</body>
+</html>

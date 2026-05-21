@@ -1,0 +1,528 @@
+
+/* -----------------------------------------------------------
+   1. Estilo General (Layout y Fondo Mundialista)
+   ----------------------------------------------------------- */
+
+/* Reseteo básico para asegurar que todo ocupe el ancho correcto */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5; /* Color de respaldo */
+    
+    /* Imagen de fondo proporcionada, escalada para cubrir y fija */
+    background-image: url('image_0.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ocupa al menos la altura de la pantalla */
+    margin: 0;
+    padding: 20px; /* Margen de respiro */
+    color: #333; /* Texto oscuro base para las tarjetas */
+}
+
+/* Enlaces generales */
+a {
+    color: #007bff; /* Azul estándar */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #0056b3; /* Color más oscuro al pasar el ratón */
+}
+
+/* Botones generales */
+button, 
+.btn-principal,
+.btn-secundario,
+.btn-guardar,
+.btn-ingresar-grupo {
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Clase para ocultar elementos */
+.oculto {
+    display: none !important;
+}
+
+/* -----------------------------------------------------------
+   2. Autenticación (Login/Registro)
+   ----------------------------------------------------------- */
+
+/* Contenedor principal que centra la caja de login/registro */
+.contenedor-auth {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto; /* Centrado adicional */
+}
+
+/* La caja de autenticación (Login/Registro) */
+.caja-auth {
+    background: rgba(255, 255, 255, 0.95); /* Fondo blanco ligeramente translúcido para integración */
+    padding: 30px;
+    border-radius: 8px;
+    /* Sombra fuerte para destacar contra el fondo colorido */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+    text-align: center;
+    color: #333; /* Texto oscuro dentro de la caja */
+}
+
+/* Estilos para el título principal dentro de la caja */
+.caja-auth h2 {
+    margin-top: 0;
+    color: #007bff; /* Color azul para el título */
+}
+
+/* Estilos para los campos de entrada de texto */
+.caja-auth input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+/* Estilos para el botón principal de autenticación */
+.btn-principal {
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745; /* Verde para acciones de guardar/confirmar */
+    color: white;
+    border: none;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.btn-principal:hover {
+    background-color: #218838; 
+}
+
+/* -----------------------------------------------------------
+   3. Panel de Juego (Mis Pronósticos - Responsivo)
+   ----------------------------------------------------------- */
+
+/* Contenedor principal del panel de juego con efecto Glassmorphism */
+.contenedor-principal-juego {
+    width: 100%;
+    max-width: 1100px; /* Se expande más en PC */
+    margin: 30px auto;
+    padding: 25px;
+    
+    /* Efecto de cristal esmerilado / Opacidad mejorada */
+    background: rgba(255, 255, 255, 0.92); /* Ligeramente translúcido para ver el fondo */
+    backdrop-filter: blur(8px); /* Aplica un desenfoque sutil al fondo del estadio */
+    -webkit-backdrop-filter: blur(8px);
+    
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    box-sizing: border-box;
+}
+
+/* Encabezado del panel de juego */
+.header-quiniela {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(0, 123, 255, 0.2);
+    padding-bottom: 15px;
+}
+
+/* Información del usuario y botones de navegación */
+.usuario-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permite bajar si no hay espacio */
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #333;
+}
+
+.botones-nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-enlace {
+    color: #007bff;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.btn-secundario {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+.btn-secundario:hover {
+    background-color: #5a6268;
+}
+
+/* Título principal */
+.header-quiniela h1 {
+    margin-top: 10px;
+}
+
+/* Grid de Grupos (Tarjetas): El secreto de la adaptabilidad */
+.grid-grupos {
+    display: grid;
+    /* Ajusta automáticamente el número de columnas según el tamaño de la pantalla */
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+    box-sizing: border-box;
+}
+
+/* Tarjetas individuales de los Grupos */
+.tarjeta-grupo-menu {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-top: 5px solid #007bff; /* Detalle estético arriba */
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto visual al pasar el mouse (solo PC) */
+.tarjeta-grupo-menu:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.15);
+}
+
+.tarjeta-grupo-menu h3 {
+    margin: 0 0 8px 0;
+    color: #007bff;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+.equipos-mini {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 15px;
+    font-style: italic;
+    height: 40px; /* Altura fija para alineación */
+    overflow: hidden;
+}
+
+/* Botones responsivos para ingresar al grupo */
+.btn-ingresar-grupo {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 15px;
+    width: 100%; /* El botón ocupa el ancho de la tarjeta */
+}
+
+.btn-ingresar-grupo:hover {
+    background: #0056b3;
+}
+
+/* -----------------------------------------------------------
+   4. Estructura Interna del Juego (Partidos vs Tabla)
+   ----------------------------------------------------------- */
+.columnas-juego {
+    display: flex;
+    flex-wrap: wrap; /* Rompe a una sola columna en móviles */
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.subcolumna-partidos {
+    flex: 1.3;
+    min-width: 300px;
+}
+
+.subcolumna-tabla {
+    flex: 1;
+    min-width: 280px;
+    background: rgba(0, 0, 0, 0.02);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px dashed #cbd5e1;
+}
+
+.subcolumna-partidos h3, .subcolumna-tabla h3 {
+    margin-top: 0;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+/* Fila estructural del Partido */
+.tarjeta-partido-edicion {
+    background: #ffffff;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.partido-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Bloques de Equipos con Banderas Alineadas */
+.bloque-equipo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 38%;
+}
+
+.bloque-equipo.local {
+    justify-content: flex-end; /* Alinea bandera y texto a la derecha */
+}
+
+.bloque-equipo.visitante {
+    justify-content: flex-start; /* Alinea texto y bandera a la izquierda */
+}
+
+.team-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+/* Imagen de la Bandera */
+.bandera-img {
+    width: 32px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15); /* Sombra suave para que resalten */
+    object-fit: cover;
+}
+
+/* Inputs de marcadores */
+.input-marcador-q {
+    width: 50px;
+    padding: 8px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #007bff;
+    background-color: #f8f9fa;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.vs {
+    font-weight: bold;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* Predicciones de Tabla de Posiciones */
+.fila-lugar-tabla {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 12px;
+}
+
+.numero-posicion {
+    font-weight: bold;
+    color: #475569;
+    width: 70px;
+}
+
+.select-posicion-pais {
+    flex: 1;
+    padding: 9px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #334155;
+    font-weight: 500;
+}
+
+/* Mensaje indicador de bloqueo por fecha expirada */
+.alerta-bloqueo {
+    display: block;
+    font-size: 11px;
+    color: #dc3545;
+    margin-top: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Estados inputs deshabilitados (Fecha pasada) */
+input:disabled, select:disabled {
+    background-color: #e9ecef !important;
+    color: #6c757d !important;
+    cursor: not-allowed;
+    border: 1px solid #ced4da;
+    opacity: 0.75;
+}
+
+
+    /* Diseño para model  */
+    
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        backdrop-filter: blur(8px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .modal.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-contenido {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 500px;
+
+        transform: scale(0.8);
+        transition: transform 0.3s ease;
+    }
+
+    .modal.show .modal-contenido {
+        transform: scale(1);
+    }
+
+    .cerrar {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 25px;
+        cursor: pointer;
+    }
+    
+    /* .modal-contenido h2 {
+        text-align: center;
+        color: #007bff;
+    }
+
+    .modal-contenido ul {
+        padding-left: 20px;
+        line-height: 1.6;
+    } */
+
+    #btn-ver-reglas {
+    background: linear-gradient(135deg, #0088ff, #2282ff);
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+    #btn-ver-reglas:hover {
+        transform: scale(1.05);
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    }
+    
+
+/* -----------------------------------------------------------
+   5. Ajustes para Pantallas Pequeñas (Móviles)
+   ----------------------------------------------------------- */
+@media (max-width: 650px) {
+    /* Ajustes generales del layout */
+    body {
+        padding: 10px;
+    }
+
+    /* Contenedor de autenticación */
+    .contenedor-auth {
+        max-width: 90%;
+    }
+
+    .caja-auth {
+        padding: 20px;
+    }
+
+    .caja-auth input {
+        font-size: 15px;
+    }
+
+    /* Panel de juego */
+    .contenedor-principal-juego {
+        width: 95%;
+        margin: 10px auto;
+        padding: 15px;
+    }
+
+    /* Encabezado */
+    .header-quiniela h1 {
+        font-size: 24px;
+    }
+
+    /* Información de usuario se apila */
+    .usuario-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .botones-nav {
+        flex-direction: column;
+        gap: 5px;
+        width: 100%;
+    }
+
+    .btn-enlace, .btn-secundario {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Grid de grupos se convierte en una sola columna */
+    .grid-grupos {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Ajuste en cascada para los renglones de partidos en celulares */
+    .partido-fila {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .bloque-equipo.local, .bloque-equipo.visitante {
+        width: 100%;
+        justify-content: center;
+    }
+}

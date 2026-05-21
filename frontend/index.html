@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAE Quiniela 2026 - Ingreso</title>
+    <link rel="icon" type="image/png" href="pelota.png">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="contenedor-auth">
+        <div id="seccion-login" class="caja-auth">
+            <h2>Iniciar Sesión</h2>
+            <form id="form-login">
+                <input type="email" id="login-email" placeholder="Correo Electrónico" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-principal">Entrar</button>
+            </form>
+            <p>¿No tienes cuenta? <a href="#" id="ir-a-registro">Regístrate aquí</a></p>
+        </div>
+
+        <div id="seccion-registro" class="caja-auth oculto">
+            <h2>Crear Cuenta</h2>
+            <form id="form-registro">
+                <input type="text" id="reg-nombre" placeholder="Nombre Completo" required>
+                <input type="text" id="reg-cedula" placeholder="Número de Cédula / DPI">
+                <input type="email" id="reg-email" placeholder="Correo Electrónico" required>
+                <input type="text" id="reg-telefono" placeholder="Teléfono">
+                <input type="password" id="reg-password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-principal">Registrarme</button>
+            </form>
+            <p>¿Ya tienes cuenta? <a href="#" id="ir-a-login">Inicia sesión</a></p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

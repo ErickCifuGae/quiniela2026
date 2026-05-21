@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAE Quiniela 2026 - Panel de Juego</title>
+    <link rel="icon" type="image/png" href="pelota.png">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="contenedor-principal-juego">
+        <header class="header-quiniela">
+            <div class="usuario-info">
+                <span>👤 <strong id="nombre-usuario-pantalla">...</strong></span>
+                <div class="botones-nav">
+                    <a href="ranking.html" class="btn-enlace">📊 Ver Ranking</a>
+                    <button id="btn-ver-reglas" class="btn-secundario">📜 Reglas</button>
+                    <button id="btn-cerrar-sesion" class="btn-secundario">Cerrar Sesión</button>
+                </div>
+            </div>
+            <h1>🏆 Mis Pronósticos - Mundial 2026</h1>
+            <p>Selecciona un grupo para llenar tus marcadores y ordenar las posiciones finales.</p>
+        </header>
+
+        <section id="vista-grupos" class="grid-grupos">
+            </section>
+
+        <section id="vista-detalle-grupo" class="caja-detalle oculto">
+            <button id="btn-volver-grupos" class="btn-secundario" style="margin-bottom: 20px;">← Volver a los Grupos</button>
+            <h2 id="titulo-grupo-activo" style="color: #007bff; text-align: center;">Fase de Grupos</h2>
+            
+            <div class="columnas-juego">
+                <div class="subcolumna-partidos">
+                    <h3>⚽ Marcadores de Partidos</h3>
+                    <div id="contenedor-partidos-grupo"></div>
+                </div>
+
+                <div class="subcolumna-tabla">
+                    <h3>📊 Tus Posiciones Finales</h3>
+                    <p class="instruccion">Define cómo crees que terminará el orden en este grupo:</p>
+                    <div id="tabla-prediccion-posiciones" class="lista-posiciones">
+                        </div>
+                </div>
+            </div>
+
+            <footer class="barra-guardar" style="margin-top: 30px; text-align: center;">
+                <button id="btn-guardar-grupo" class="btn-principal" style="background-color: #28a745; max-width: 400px;">💾 Guardar / Modificar Pronósticos</button>
+            </footer>
+        </section>
+    </div>
+    <!-- Modal para las reglas de la quiniela  -->
+    <div id="modal-reglas" class="modal">
+        <div class="modal-contenido">
+            <span id="cerrar-modal" class="cerrar">&times;</span>
+
+            <h2>📜 Reglas de la Quiniela</h2>
+
+            <ul>
+                <li>✅ Acertar ganador o empate: <strong>5 puntos</strong></li>
+                <li>✅ Acertar marcador exacto: <strong>+3 puntos extra</strong></li>
+                <li>✅ Acertar posiciones del grupo: <strong>10 puntos extra</strong></li>
+            </ul>
+
+            <h3>⏱️ Restricciones</h3>
+            <ul>
+                <li>🔒 5 minutos antes del partido se bloquea</li>
+                <li>⚠️ Si no guardas, debes recargar</li>
+                <li>🚫 Iniciado un partido → no puedes modificar posiciones</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>  
+</body>
+</html>

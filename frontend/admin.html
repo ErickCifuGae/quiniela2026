@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="pelota.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Administrador</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            /* Aquí puedes poner tu imagen de fondo original si la tienes por CSS */
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('tu-fondo-estadio.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        .btn-grupo {
+            padding: 10px 15px;
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+        .btn-grupo:hover {
+            background: #3b82f6;
+        }
+        .btn-recalcular {
+            width: 100%;
+            padding: 15px;
+            background: #dc2626;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .btn-recalcular:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-bloqueo" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.98); z-index: 9999; display: flex; justify-content: center; align-items: center;">
+        <div style="background: #242b3d; padding: 30px; border-radius: 12px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5); width: 90%; max-width: 400px;">
+            <h2 style="margin-top: 0;">🔒 Acceso Restringido</h2>
+            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 20px;">Introduce el código de verificación de administrador.</p>
+            <input type="password" id="codigo-admin" placeholder="••••••••" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: white; text-align: center; font-size: 18px; letter-spacing: 4px; margin-bottom: 15px; box-sizing: border-box;">
+            <button onclick="verificarCodigoAdmin()" style="width: 100%; padding: 12px; background: #22c55e; border: none; color: white; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 16px;">Verificar Código</button>
+            <p id="error-bloqueo" style="color: #ef4444; margin-top: 10px; font-size: 13px; display: none;">⚠️ Código incorrecto. Acceso denegado.</p>
+        </div>
+    </div>
+
+    <div id="panel-principal-admin" style="display: none; max-width: 700px; margin: 0 auto; padding: 40px 20px;">
+        
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 10px;">⚙️ Panel de Control - Administrador</h1>
+            <p style="color: #cbd5e1;">Introduce los resultados oficiales de los partidos de la FIFA y actualiza el torneo.</p>
+        </div>
+
+        <div style="background: #1e293b; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+            <p style="margin-top: 0; margin-bottom: 10px; font-weight: bold; color: #94a3b8;">Selecciona un Grupo:</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('A')">A</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('B')">B</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('C')">C</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('D')">D</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('E')">E</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('F')">F</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('G')">G</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('H')">H</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('I')">I</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('J')">J</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('K')">K</button>
+                <button class="btn-grupo" onclick="filtrarYMostrarGrupoAdmin('L')">L</button>
+            </div>
+        </div>
+
+        <div id="contenedor-partidos-admin" style="background: rgba(30, 41, 59, 0.7); padding: 20px; border-radius: 12px; backdrop-filter: blur(10px);">
+            </div>
+
+        <button class="btn-recalcular" onclick="adminCalcularPuntosTorneo()">
+            🔥 Procesar y Recalcular Puntos de Todos
+        </button>
+
+    </div>
+
+    <script>
+        const CODIGO_CORRECTO = "ADMIN2026"; // Clave para entrar
+        let partidosGlobales = []; // Guardará los partidos que vengan de la base de datos
+
+        // Función para validar la contraseña de admin
+        function verificarCodigoAdmin() {
+            const inputCodigo = document.getElementById('codigo-admin').value;
+            const pantallaBloqueo = document.getElementById('pantalla-bloqueo');
+            const panelPrincipal = document.getElementById('panel-principal-admin');
+            const mensajeError = document.getElementById('error-bloqueo');
+
+            if (inputCodigo === CODIGO_CORRECTO) {
+                pantallaBloqueo.style.display = 'none';
+                panelPrincipal.style.display = 'block';
+                cargarPartidosAdmin(); // Trae los partidos al desbloquear
+            } else {
+                mensajeError.style.display = 'block';
+                document.getElementById('codigo-admin').value = '';
+            }
+        }
+
+        // 1. CARGAR PARTIDOS DESDE EL BACKEND
+        async function cargarPartidosAdmin() {
+            try {
+                const respuesta = await fetch('http://192.160.1.28:3000/api/partidos');
+                partidosGlobales = await respuesta.json();
+                
+                // Por defecto, renderizar el Grupo A al cargar
+                filtrarYMostrarGrupoAdmin('A');
+            } catch (error) {
+                console.error("Error al obtener los partidos:", error);
+            }
+        }
+
+        // 2. MOSTRAR LOS PARTIDOS SEGÚN EL GRUPO SELECCIONADO
+        function filtrarYMostrarGrupoAdmin(letraGrupo) {
+            const partidosFiltrados = partidosGlobales.filter(p => p.grupo === letraGrupo);
+            const contenedor = document.getElementById('contenedor-partidos-admin'); 
+            
+            contenedor.innerHTML = `<h3 style="color:white; margin-top:0; margin-bottom:15px; border-bottom: 2px solid #3b82f6; padding-bottom: 5px;">⚽ Partidos del Grupo ${letraGrupo}</h3>`;
+            
+            if(partidosFiltrados.length === 0) {
+                contenedor.innerHTML += `<p style="color:#94a3b8; text-align:center;">No hay partidos cargados para este grupo.</p>`;
+                return;
+            }
+
+            partidosFiltrados.forEach(partido => {
+                const gLocal = partido.goles_local !== null ? partido.goles_local : '';
+                const gVisitante = partido.goles_visitante !== null ? partido.goles_visitante : '';
+                const estadoLabel = partido.estado === 'Finalizado' ? '✅ Guardado' : '⏳ Pendiente';
+                const colorEstado = partido.estado === 'Finalizado' ? '#22c55e' : '#eab308';
+
+                const filaPartidoHTML = `
+                    <div style="background: #242b3d; padding: 15px; border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; color: white; border-left: 5px solid ${colorEstado};">
+                        
+                        <div style="flex: 1; min-width: 150px;">
+                            <span style="font-size: 11px; color: #94a3b8; display: block;">ID: ${partido.id} | ${estadoLabel}</span>
+                            <span style="font-weight: bold;">${partido.equipo_local} vs ${partido.equipo_visitante}</span>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 8px; margin: 0 15px;">
+                            <input type="number" id="local-${partido.id}" value="${gLocal}" placeholder="0" style="width: 50px; padding: 8px; text-align: center; border-radius: 4px; border: 1px solid #475569; background: #0f172a; color: white;">
+                            <span style="font-weight: bold;">-</span>
+                            <input type="number" id="visitante-${partido.id}" value="${gVisitante}" placeholder="0" style="width: 50px; padding: 8px; text-align: center; border-radius: 4px; border: 1px solid #475569; background: #0f172a; color: white;">
+                        </div>
+                        
+                        <button onclick="guardarResultadoDesdeFila(${partido.id})" style="padding: 8px 12px; background: #3b82f6; border: none; color: white; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px;">
+                            💾 Actualizar
+                        </button>
+                    </div>
+                `;
+                contenedor.innerHTML += filaPartidoHTML;
+            });
+        }
+
+        // 3. ENVIAR EL RESULTADO DE UN PARTIDO AL SERVER
+        async function guardarResultadoDesdeFila(partidoId) {
+            const golesLocal = document.getElementById(`local-${partidoId}`).value;
+            const golesVisitante = document.getElementById(`visitante-${partidoId}`).value;
+
+            if (golesLocal === '' || golesVisitante === '') {
+                alert("Por favor, introduce ambos marcadores antes de guardar.");
+                return;
+            }
+
+            try {
+                const respuesta = await fetch('http://192.160.1.28:3000/api/admin/actualizar-partido', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        partido_id: partidoId,
+                        goles_local: parseInt(golesLocal),
+                        goles_visitante: parseInt(golesVisitante)
+                    })
+                });
+
+                const datos = await respuesta.json();
+                if (respuesta.ok) {
+                    alert(`¡Partido ${partidoId} actualizado correctamente como 'Finalizado'!`);
+                    const partido = partidosGlobales.find(p => p.id === partidoId);
+                    if (partido) {
+                        partido.goles_local = parseInt(golesLocal);
+                        partido.goles_visitante = parseInt(golesVisitante);
+                        partido.estado = 'Finalizado';
+                        // Refrescamos visualmente el grupo actual para que salga el check verde
+                        filtrarYMostrarGrupoAdmin(partido.grupo);
+                    }
+                } else {
+                    alert("Error: " + datos.error);
+                }
+            } catch (error) {
+                console.error("Error al conectar con el servidor:", error);
+            }
+        }
+
+        // 4. TRIGGER DEL BOTÓN GENERAL PARA RECALCULAR PUNTOS DE LAS QUINIELAS
+        async function adminCalcularPuntosTorneo() {
+            try {
+                const respuesta = await fetch('http://192.160.1.28:3000/api/admin/calcular-puntos', {
+                    method: 'POST'
+                });
+                const datos = await respuesta.json();
+                if (respuesta.ok) {
+                    alert("🔥 ¡Puntajes recalculados con éxito en todas las quinielas!");
+                } else {
+                    alert("Error: " + datos.error);
+                }
+            } catch (error) {
+                console.error("Error al calcular puntos:", error);
+            }
+        }
+    </script>
+</body>
+</html>
