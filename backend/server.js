@@ -379,6 +379,49 @@ app.post('/api/guardar-quiniela', async (req, res) => {
         res.status(500).json({ error: 'Error guardando quiniela' });
     }
 });
+/* ======================================================
+   ✅ OBTENER POSICIONES GUARDADAS POR EL USUARIO
+====================================================== */
+app.get('/api/posiciones-guardadas', async (req, res) => {
+    const token = req.headers['authorization'];
+
+    if (!token) {
+        return res.status(401).json({ error: 'No autorizado' });
+    }
+
+    try {
+        const decoded = jwt.verify(token, JWT_SECRET);
+        const usuario_id = decoded.usuario_id;
+
+        // 1. Buscar la quiniela asignada a este usuario
+        const [quinielas] = await db.execute(
+            'SELECT id FROM quinielas WHERE usuario_id = ? LIMIT 1',
+            [usuario_id]
+        );
+
+        // Si el usuario es nuevo y no tiene registros todavía, devolvemos un arreglo vacío
+        if (quinielas.length === 0) {
+            return res.json([]);
+        }
+
+        const quiniela_id = quinielas[0].id;
+
+        // 2. Traer las posiciones que guardó para los grupos
+        const [posiciones] = await db.execute(
+            `SELECT grupo, posicion_pronostico, pais 
+             FROM tablaposicionespronostico 
+             WHERE quiniela_id = ?`,
+            [quiniela_id]
+        );
+
+        // Devolvemos los datos tal cual están en la base de datos
+        res.json(posiciones);
+
+    } catch (error) {
+        console.error("Error en /api/posiciones-guardadas:", error);
+        res.status(500).json({ error: 'Error obteniendo posiciones guardadas' });
+    }
+});
 ``
 // ✅ SERVIR FRONTEND
 app.use(express.static(path.join(__dirname, '../frontend')));

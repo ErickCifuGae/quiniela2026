@@ -1,0 +1,110 @@
+/* Contenedor oscuro de fondo */
+.modal-pais-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Asegura que esté por encima de todo */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Cuando el modal está abierto */
+.modal-pais-overlay.activo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Caja de contenido blanco */
+.modal-pais-contenido {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    animation: sliderUp 0.3s ease-out;
+}
+
+/* Botón cerrar (X) */
+.modal-pais-cerrar {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s;
+}
+.modal-pais-cerrar:hover {
+    color: #000;
+}
+
+/* Encabezado */
+.modal-pais-cabecera {
+    margin-bottom: 15px;
+}
+#modal-pais-titulo {
+    margin: 0;
+    font-size: 24px;
+    color: #333;
+}
+
+/* Estilo para las Copas Mundiales */
+.contenedor-copas {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+/* Foto del equipo */
+.modal-pais-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+}
+
+/* Lista de jugadores */
+.lista-jugadores {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 150px;
+    overflow-y: auto; /* Scroll si son muchos jugadores */
+}
+.lista-jugadores li {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+    font-size: 15px;
+}
+.lista-jugadores li:last-child {
+    border-bottom: none;
+}
+.team-name {
+    cursor: pointer;
+}
+.team-name:hover {
+    text-decoration: underline;
+}
+/* Animación de entrada */
+@keyframes sliderUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

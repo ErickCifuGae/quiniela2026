@@ -344,7 +344,7 @@ async function abrirDetalleGrupo(letra, equipos) {
         const filaPosicion = document.createElement('div');
         filaPosicion.className = 'fila-lugar-tabla';
         
-        const registroPrevio = posicionesDelGrupoActual.find(pos => pos.lugar === i);
+        const registroPrevio = posicionesDelGrupoActual.find(pos => (pos.lugar === i || pos.posicion_pronostico === i));
         const paisGuardado = registroPrevio ? registroPrevio.pais : '';
 
         let opcionesHTML = `<option value="">-- Selecciona un país --</option>`;

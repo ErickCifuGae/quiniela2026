@@ -1,4 +1,4 @@
-const URL_API = 'http://192.160.1.28:3000/api';
+const URL_API = 'http://192.160.1.37:3000/api';
 
 // Elementos visuales del HTML para alternar pantallas
 const seccionLogin = document.getElementById('seccion-login');

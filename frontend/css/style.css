@@ -13,7 +13,7 @@ body {
     background-color: #f0f2f5; /* Color de respaldo */
     
     /* Imagen de fondo proporcionada, escalada para cubrir y fija */
-    background-image: url('image_0.png'); 
+    background-image: url('../img/image_0.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
